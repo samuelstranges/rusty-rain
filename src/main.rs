@@ -553,21 +553,9 @@ impl App {
     }
 
     fn is_exit_key(key: &event::KeyEvent) -> bool {
-        matches!(
-            *key,
-            event::KeyEvent {
-                code: event::KeyCode::Char('c'),
-                modifiers: event::KeyModifiers::CONTROL,
-                ..
-            } | event::KeyEvent {
-                code: event::KeyCode::Esc,
-                ..
-            } | event::KeyEvent {
-                code: event::KeyCode::Char('q' | 'Q'),
-                modifiers: event::KeyModifiers::NONE,
-                ..
-            }
-        )
+        // Any key press exits.  Release and Repeat events are ignored so a single
+        // physical keystroke does not fire twice where those are reported.
+        key.kind == event::KeyEventKind::Press
     }
 }
 
